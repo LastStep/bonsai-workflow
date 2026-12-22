@@ -58,7 +58,8 @@ your own plain words, before any plan, brief or edit, and go on once the person 
   `maxTurns` hands back partial output, marked so: resume it with a newer brief, or start a fresh one.
 - **A stopped agent:** the person can halt a task's agents, or one agent, with `bonsai stop`; it is theirs, never
   yours. An agent refused `stopped` reports and ends. Do not re-brief or replace it to get round the stop: ask them,
-  and go on once they lift it (`bonsai stop --list` shows what is stopped).
+  and go on once they lift it (`bonsai stop --list` shows what is stopped). Stopped time counts against an agent's
+  budget, so one stopped long may need a newer brief then.
 - **A replacement agent:** a brief ties to one agent only, so the dropped agent's brief cannot be handed on. Write a
   newer brief to the same role (the same thread is allowed) and name its id in the new Agent call's prompt.
 - **Tiers:** deep (`opus`) for planning, verifying, risky code and decisions; standard (`sonnet`) for plain building,

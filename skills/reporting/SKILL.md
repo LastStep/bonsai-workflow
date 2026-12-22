@@ -74,7 +74,8 @@ Each role has three limits, as its brief's `budget` gives them or else its role'
 `roles`): **minutes** since your first call or since you read your newest brief, **actions** (tool calls, refused ones
 counted) and **red runs** (failed climbs in a row; a green climb resets them). Bonsai's guard holds them:
 - **`stopped`:** the person stopped your task or you (`bonsai stop`), their words in the refusal. Report `blocked`
-  by the refusal's `next`, quoting them, and end. Only they lift it.
+  by the refusal's `next`, quoting them, and end. Only they lift it, and the time stopped and
+  refused calls count against your budget: past it, you need a newer brief.
 - **`budget-spent`:** past a limit, every call is refused but your report and reading your brief or a newer one.
   Report what you have and what is left, status `blocked`, saying the budget is spent, as one shell call holding that
   command alone (no `;`, `&&` or pipe); the refusal names the command and any newer brief already waiting (read
