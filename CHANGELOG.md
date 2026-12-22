@@ -3,6 +3,19 @@
 What changed in the workflow pack, release by release. Earlier releases (1.0.0 to 1.0.2) are described in their GitHub
 releases. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - YYYY-MM-DD
+
+> **Needs base 1.3.0 and Bonsai 1.2.0.** The pack format has no field for needing another pack or a Bonsai version
+> (`needs` holds only `claude_code`), so the need is stated here and in README.md. Take Bonsai first, then base, then
+> this pack.
+
+### Changed
+- **Tasks move by command.** session-start, `orchestrate`, `verification-ladder`, `producer` and the README name
+  `bonsai task move` and `bonsai task lane` in place of editing a task's status line, which Bonsai 1.2.0's guard refuses.
+  A new task file starts at `todo`. A person's move given in chat is the orchestrator's to apply, with their words.
+- **A person's stop.** `orchestrate` and `reporting` say what an agent does when refused `stopped` (`bonsai stop`), and
+  that the orchestrator does not work round it.
+
 ## [1.1.0] - 2026-11-24
 
 > **Needs base 1.1.0 and Bonsai 1.1.0.** The pack format has no field for needing another pack or a Bonsai version
