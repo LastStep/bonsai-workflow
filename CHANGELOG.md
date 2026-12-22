@@ -3,7 +3,7 @@
 What changed in the workflow pack, release by release. Earlier releases (1.0.0 to 1.0.2) are described in their GitHub
 releases. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.2.0] - YYYY-MM-DD
+## [1.2.0] - 2026-12-22
 
 > **Needs base 1.3.0 and Bonsai 1.2.0.** The pack format has no field for needing another pack or a Bonsai version
 > (`needs` holds only `claude_code`), so the need is stated here and in README.md. Take Bonsai first, then base, then
@@ -15,6 +15,10 @@ releases. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.
   A new task file starts at `todo`. A person's move given in chat is the orchestrator's to apply, with their words.
 - **A person's stop.** `orchestrate` and `reporting` say what an agent does when refused `stopped` (`bonsai stop`), and
   that the orchestrator does not work round it.
+
+### Release
+- The pack is at version 1.2.0, and its CI checks with Bonsai 1.2.0's `bonsai` (`BONSAI_VERSION`, its archives
+  pinned by SHA-256).
 
 ## [1.1.0] - 2026-11-24
 

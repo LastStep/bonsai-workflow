@@ -257,7 +257,7 @@ them in its own pack or in its project's Claude Code settings; this pack names n
 
 - **From 1.2.0 the pack needs base 1.3.0 and Bonsai 1.2.0.** Its text has tasks move by `bonsai task move`, and names
   `bonsai stop`, which Bonsai 1.2.0 brings. Take Bonsai first, then base, then this pack. The CI's pin
-  (`BONSAI_VERSION` in `.github/workflows/pack.yml`) moves to Bonsai 1.2.0 once that release is published.
+  (`BONSAI_VERSION` in `.github/workflows/pack.yml`) is Bonsai 1.2.0, so the CI checks the pack with that `bonsai`.
 - **From 1.1.0 the pack needs base 1.1.0 and Bonsai 1.1.0.** Bugs became Bonsai's own documents there (one file each,
   `bonsai bug`, a generated page; `base:bug`), so this pack no longer declares the `bugs` kind. The pack format has no
   field for needing another pack or a Bonsai version (`needs` holds only `claude_code`), so the need is stated here and
