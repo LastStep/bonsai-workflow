@@ -67,9 +67,11 @@ your own plain words, before any plan, brief or edit, and go on once the person 
 
 ## Tasks, landing and records
 
-You write and move tasks: a new task reads `todo`; `plan` while its plan is written; `running` when any agent starts
-work on it (a researcher, a verifier on a plan, a builder, or you writing its options or its plan); `verify` when its
-ladder is green; `done` once it has landed. A person's moves (`approved`, `done` in a lane a person
+You write and move tasks: a new task reads `todo`. In a lane that needs approval first (`full`), it reads `plan`
+while its plan is written and reviewed (scouts, you, a verifier on the plan), `approved` on the person's word, and
+`running` once a builder starts: before the approval a move to `running` is refused (`approve-first`). In the other
+lanes it reads `running` when any agent starts work on it (a researcher, a builder, or you writing its options). Then
+`verify` when its ladder is green, and `done` once it has landed. A person's moves (`approved`, `done` in a lane a person
 closes, `cut`) are made on the person's word only.
 
 **Every move is a command** (`base:task`): a new task file is written at `todo`, then `bonsai task move <id> <status>
