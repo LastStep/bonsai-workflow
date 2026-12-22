@@ -47,8 +47,8 @@ marked test that skips turns its rung red.
 Three failed attempts at the **same** error and you stop. Not a fourth idea, not a workaround.
 
 1. Write the full error into the run report: the real text, not your summary of it.
-2. Report `blocked`, the blocker in one plain sentence (if no one briefed you, set the task to `blocked` and fill
-   `blocked_by` with that sentence).
+2. Report `blocked`, the blocker in one plain sentence (if no one briefed you, move the task by
+   `bonsai task move <id> blocked --why "<that sentence>" --by <your role> --yes`, which fills `blocked_by`).
 3. Stop.
 
 A builder's budget holds the same line in code: four red climbs in a row (its `red_runs`, unless the project or the

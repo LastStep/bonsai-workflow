@@ -56,6 +56,9 @@ your own plain words, before any plan, brief or edit, and go on once the person 
 - **When an agent stops short:** a `blocked` report on `budget-spent` means re-brief it (a newer brief, up to the max
   in force), hand what is left to a fresh agent with a brief that names it, or ask the person. An agent cut at its
   `maxTurns` hands back partial output, marked so: resume it with a newer brief, or start a fresh one.
+- **A stopped agent:** the person can halt a task's agents, or one agent, with `bonsai stop`; it is theirs, never
+  yours. An agent refused `stopped` reports and ends. Do not re-brief or replace it to get round the stop: ask them,
+  and go on once they lift it (`bonsai stop --list` shows what is stopped).
 - **A replacement agent:** a brief ties to one agent only, so the dropped agent's brief cannot be handed on. Write a
   newer brief to the same role (the same thread is allowed) and name its id in the new Agent call's prompt.
 - **Tiers:** deep (`opus`) for planning, verifying, risky code and decisions; standard (`sonnet`) for plain building,
@@ -66,8 +69,15 @@ your own plain words, before any plan, brief or edit, and go on once the person 
 You write and move tasks: a new task reads `todo`; `plan` while its plan is written; `running` when any agent starts
 work on it (a researcher, a verifier on a plan, a builder, or you writing its options or its plan); `verify` when its
 ladder is green; `done` once it has landed. A person's moves (`approved`, `done` in a lane a person
-closes, `cut`) are made on the person's word only. Where `bonsai status --json` reads `status_writes: command`, every
-move goes through its `status_command`.
+closes, `cut`) are made on the person's word only.
+
+**Every move is a command** (`base:task`): a new task file is written at `todo`, then `bonsai task move <id> <status>
+--by orchestrator --yes` and `bonsai task lane <id> <lane> --by orchestrator --yes`; to `blocked` with `--why`. Never
+edit a status or lane line: the guard refuses it. A person's move they gave you in chat is
+`bonsai task move <id> <status> --via chat --words "<their words>" --yes`, their words as they said them: it is yours
+alone (a subagent or a session started for a task is refused). Without their words, hand them the line. Commit each
+move: approval is judged from git history. Where `bonsai status --json` reads `status_writes: command`, the studio's
+`status_command` makes the same move and commits it: use that.
 
 **One task runs at a time.** With two tasks `running`, Bonsai counts none as active: no task's `bonsai.allows` is
 granted, and the hours of the agents in that time are filed under "none". Move the first task on (`verify`, `blocked`,

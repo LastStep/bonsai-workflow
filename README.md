@@ -243,8 +243,9 @@ a write-up there, and `bonsai init`, `bonsai check`, `bonsai status` and `bonsai
 patterns (`ADR-`, `OPT-`) keep the two apart.
 
 Moves follow Bonsai's rule for documents: a person approves (a plan, a one-pager, a spec), accepts (a decision
-record), decides (an options write-up), closes and cuts; agents make the rest. Where a project's status moves go
-through a command (`status_writes: command` in `bonsai status --json`), agents make theirs through it.
+record), decides (an options write-up), closes and cuts; agents make the rest. A task's status and lane
+move by `bonsai task move` and `bonsai task lane` (from Bonsai 1.2.0, `base:task`), never by an edit of the line; in the
+session they talk to, a person's chat words make their own move (`--via chat --words`).
 
 ## The walls
 
@@ -254,6 +255,9 @@ them in its own pack or in its project's Claude Code settings; this pack names n
 
 ## Versions and releases
 
+- **From 1.2.0 the pack needs base 1.3.0 and Bonsai 1.2.0.** Its text has tasks move by `bonsai task move`, and names
+  `bonsai stop`, which Bonsai 1.2.0 brings. Take Bonsai first, then base, then this pack. The CI's pin
+  (`BONSAI_VERSION` in `.github/workflows/pack.yml`) moves to Bonsai 1.2.0 once that release is published.
 - **From 1.1.0 the pack needs base 1.1.0 and Bonsai 1.1.0.** Bugs became Bonsai's own documents there (one file each,
   `bonsai bug`, a generated page; `base:bug`), so this pack no longer declares the `bugs` kind. The pack format has no
   field for needing another pack or a Bonsai version (`needs` holds only `claude_code`), so the need is stated here and

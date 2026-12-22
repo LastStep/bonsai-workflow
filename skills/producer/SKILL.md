@@ -19,7 +19,8 @@ Every agent that starts cold reads it first, so a stale STATE is the most expens
 the run reports, the task files, `git log` and, where the project keeps one, the ledger: not against what you remember.
 
 **Triage into tasks.** Notes, sim reports, verifier failures and blocked tasks become task files with a lane, a
-`done_when` and an owner (`workflow.owner`), or they become nothing, explicitly. An observation sitting in a file for a
+`done_when` and an owner (`workflow.owner`), written at `todo` (they move by `bonsai task move`, `base:task`), or
+they become nothing, explicitly. An observation sitting in a file for a
 week is a failure of this job. (A project with a pack that declares playtests has its own skill for them.)
 
 **Apply lanes.** `workflow:lanes` decides; you apply it. When in doubt, up a lane. The director can override you.
