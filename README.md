@@ -255,6 +255,9 @@ them in its own pack or in its project's Claude Code settings; this pack names n
 
 ## Versions and releases
 
+- **From 1.3.0 the pack needs base 1.4.0, and still Bonsai 1.2.0.** Its builder, verifier and orchestrator hold code to
+  the comment standard, the skill `base:code-comments`, which base 1.4.0 brings. Take Bonsai first, then base, then
+  this pack. The CI's pin stays at Bonsai 1.2.0.
 - **From 1.2.0 the pack needs base 1.3.0 and Bonsai 1.2.0.** Its text has tasks move by `bonsai task move`, and names
   `bonsai stop`, which Bonsai 1.2.0 brings. Take Bonsai first, then base, then this pack. The CI's pin
   (`BONSAI_VERSION` in `.github/workflows/pack.yml`) is Bonsai 1.2.0, so the CI checks the pack with that `bonsai`.

@@ -3,6 +3,23 @@
 What changed in the workflow pack, release by release. Earlier releases (1.0.0 to 1.0.2) are described in their GitHub
 releases. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] - 2026-12-25
+
+> **Needs base 1.4.0, and still Bonsai 1.2.0.** The pack format has no field for needing another pack or a Bonsai
+> version (`needs` holds only `claude_code`), so the need is stated here and in README.md. Take Bonsai first, then base,
+> then this pack.
+
+### Changed
+- **Work is held to the comment standard, `base:code-comments`.** The builder opens it before its first edit to code and
+  reads its own comments against it before each climb. The tests and correctness lens fails a comment the diff adds or
+  changes that breaks it, each line named with its rule; a comment the diff did not touch, in code it did not touch, is
+  never a finding. Where no verifier is called, the orchestrator makes the same read and sends breaches back before
+  landing.
+- **The verifier's role and `reward-hacking-guards`** say the standard is a rule to check, not an opinion.
+
+### Release
+- The pack is at version 1.3.0; its CI still checks with Bonsai 1.2.0's `bonsai`.
+
 ## [1.2.0] - 2026-12-22
 
 > **Needs base 1.3.0 and Bonsai 1.2.0.** The pack format has no field for needing another pack or a Bonsai version
