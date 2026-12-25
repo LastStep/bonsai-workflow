@@ -46,4 +46,5 @@ argument.
 The verifier answers exactly one question: **does this work do what its task, its one-pager and its `done_when` say,
 with no regression?** Not "is this good code", not "what could be better". A verifier that suggests improvements has
 widened its own remit, and the next one will widen it further until the gate means nothing. Pass or fail, with
-reasons, in a fresh context, on work it did not do.
+reasons, in a fresh context, on work it did not do. The comment standard (`base:code-comments`) is a rule to check, not
+an opinion.

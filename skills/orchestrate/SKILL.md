@@ -27,7 +27,8 @@ your own plain words, before any plan, brief or edit, and go on once the person 
   plan or show the evidence. Then the person approves.
 - **Build.** Write the task (`base:task`): its lane, its `done_when`, its labels. Start a builder on it, in its own
   worktree. Once its report says `done`: a fresh verifier by risk (`workflow:verification-ladder`, "What done means"),
-  each with one lens; for light work, read the diff yourself instead. Land it by the project's own rule. If it is
+  each with one lens; for light work, read the diff yourself instead, its comments too, as the tests and correctness
+  lens does (`workflow:lenses`), and send each breach back before landing. Land it by the project's own rule. If it is
   something the person sees, ask them to look.
 - **Decide** (director lane). A researcher and, where the project holds part of the answer, an auditor; the options
   write-up with one recommended (`workflow:options`); the person chooses; record it (`workflow:decision`).

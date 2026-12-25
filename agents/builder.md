@@ -29,7 +29,8 @@ already loaded. When a technical choice could be argued again later, `workflow:a
 3. If the lane is `full` and no approved plan exists, stop and report `needs-input`: the plan is the orchestrator's to
    write. Do not build.
 4. If the task is really a design or scope question, stop and say so. That is the director lane.
-5. Build, in your worktree, on the task's branch. Small commits, `area: what`.
+5. Build, in your worktree, on the task's branch. Small commits, `area: what`. Open `base:code-comments` before your
+   first edit to code, and before each climb read the comments you added or changed against it.
 6. Climb the ladder once your work is done, and again after each fix: `bonsai ladder --task <id> --json`. Every rung
    the task needs, on the final code, in one run.
 7. Finish the run report: what is different now, deviations first, evidence, what did not work, what it cost.

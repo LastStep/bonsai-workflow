@@ -31,6 +31,8 @@ rests on; each `done_when` checked one by one. A CI result (`mode: ci`) is never
 - behaviour changed that the one-pager does not cover, however sensible it looks;
 - the test count went down, the build got bigger or a sim invariant loosened, with no stated reason;
 - the code special-cases the test, the seed or the fixture;
+- a comment the diff adds or changes breaks `base:code-comments` (open it), or its code contradicts it: name each line
+  with the rule it breaks. A comment the diff did not touch, in code it did not touch, is never a finding;
 - a player-visible change has no evidence: no screenshot, no URL, nothing to look at.
 **Returns:** the verdict; each reason with its evidence; on a fail, precisely what would make it pass, one list.
 
