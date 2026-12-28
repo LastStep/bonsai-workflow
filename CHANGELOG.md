@@ -3,6 +3,21 @@
 What changed in the workflow pack, release by release. Earlier releases (1.0.0 to 1.0.2) are described in their GitHub
 releases. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.0] - not yet released
+
+> **Needs base 1.5.0 and Bonsai 1.3.0.** The pack format has no field for needing another pack or a Bonsai version
+> (`needs` holds only `claude_code`), so the need is stated here and in README.md. Take Bonsai first, then base, then
+> this pack.
+
+### Changed
+- **Several tasks run at once.** `orchestrate` says how, in place of "one task runs at a time": one brief, one task, one
+  builder, one branch and worktree each; an agent never changes task; the orchestrator's own session gets no protected
+  file while several run, and it alone changes a task's `bonsai.allows`. `lanes` follows.
+- **A briefed agent's task is its brief's** (`session-start`), never what `bonsai status --active` says.
+- **Splitting a plan into stages** (`plan`): how to tell which can run side by side, and what a stacked branch's task
+  must allow.
+- **A person's stop** reaches an agent by its brief or by its own task (`orchestrate`).
+
 ## [1.3.0] - 2026-12-25
 
 > **Needs base 1.4.0, and still Bonsai 1.2.0.** The pack format has no field for needing another pack or a Bonsai

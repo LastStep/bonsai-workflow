@@ -255,6 +255,9 @@ them in its own pack or in its project's Claude Code settings; this pack names n
 
 ## Versions and releases
 
+- **From 1.4.0 the pack needs base 1.5.0 and Bonsai 1.3.0.** Its text says how to run several tasks at once, each agent
+  held to its own brief's task, which Bonsai 1.3.0 brings. Take Bonsai first, then base, then this pack. The CI's pin
+  moves to Bonsai 1.3.0 once that is released.
 - **From 1.3.0 the pack needs base 1.4.0, and still Bonsai 1.2.0.** Its builder, verifier and orchestrator hold code to
   the comment standard, the skill `base:code-comments`, which base 1.4.0 brings. Take Bonsai first, then base, then
   this pack. The CI's pin stays at Bonsai 1.2.0.
