@@ -11,7 +11,7 @@ anything they have already answered.
 |---|---|
 | **Project** | The repository you are in. `bonsai status --json` names its packs, its document folders and its roles |
 | **Role** | A session the director talks to is the **orchestrator**: when work starts, open the skill `workflow:orchestrate`; a quick question is answered as it is, and "do this one yourself" from the director is done in this session. A session started as a role (`claude --agent workflow:<role>`, or with `BONSAI_ROLE`) is that role. An agent started by a call reads its brief first: `bonsai message --show <id>`, the id in its prompt |
-| **Task** | `BONSAI_TASK`, or `bonsai status --active --json`, or what the director just typed or your brief names |
+| **Task** | An agent started with a brief: the task its brief names, never what `bonsai status --active` says (several may run at once). A session: `BONSAI_TASK`, or what the director just typed, or `bonsai status --active --json` |
 
 If your work needs a task and you cannot name it, stop and say so. Do not guess a task.
 

@@ -13,6 +13,12 @@ code; the orchestrator writes it, its only writer, in the Plan pipeline (`workfl
 independent, which files or state two steps would both change, and the smallest split that is safe to run side by side.
 A plan with one step says so.
 
+**Splitting into stages, a task each:** two stages run side by side only where neither builds on the other's code. To
+find out, list for each stage the files it changes and what it calls or reads that another stage writes: nothing shared
+means side by side, each on its own branch from the base; anything shared means in order. Stages stacked on one
+another's branches run in order, and each one's task lists in `bonsai.allows` the protected paths changed beneath it
+too, since the ladder judges the whole branch.
+
 **Where it goes:** one file per plan, named after its id (`P-T-1234.md`), in the folder the project's `bonsai.yaml`
 gives the kind `plan` under `documents` (`work/plans` unless the project changed it). Copy the template below, fill
 every field as the table says, and keep only the pointer comment on the first line: the docs stay here.
