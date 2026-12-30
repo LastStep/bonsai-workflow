@@ -32,27 +32,66 @@ report, STATE, a memory note, a message between agents) that these roles write.
 
 ## How a project takes it
 
-A first link, with no `bonsai.yaml` yet (a person's command, in the project's checkout):
+Each command below is the person's, typed in the project's main checkout, in a terminal of their own. Each shows a
+preview first and writes nothing until it is run again with `--yes` (at a terminal, answering `y` does the same).
+
+**A project with no Bonsai yet** links `base` and this pack in one step, each flag given once per pack, in order:
 
 ```sh
-bonsai init --name <project> --source https://github.com/LastStep/bonsai-workflow --ref <40-character commit> --yes
+bonsai init --name <project> --source https://github.com/LastStep/Bonsai --path packs/base --ref base-v1.5.0 --source https://github.com/LastStep/bonsai-workflow --path "" --ref v1.4.0
 ```
 
-A project already linked adds the pack as an entry in its `bonsai.yaml`, after `base`:
+**A project already linked to `base`** adds this pack (move `base` first, if it is older than the one this pack needs:
+"Versions and releases", below):
 
-```yaml
-packs:
-  - id: workflow                      # the pack
-    source: "https://github.com/LastStep/bonsai-workflow.git"   # where it is fetched from
-    path: null                        # the pack is at its repository's top
-    ref: "<40-character commit>"      # the exact commit
-    roles: null                       # this project's limits for the pack's roles; null keeps the pack's
+```sh
+bonsai pack add --source https://github.com/LastStep/bonsai-workflow --ref v1.4.0
+bonsai pack add --source https://github.com/LastStep/bonsai-workflow --ref v1.4.0 --allow-exec --yes
 ```
 
-then runs `bonsai update`, which previews every change. Because the pack declares roles, a Bonsai that enforces them
-writes two guard lines for them (one that also judges the calls that start agents, and one on every other tool): a
-change to Bonsai's own hook lines, so the person types `bonsai update --allow-exec --yes` themselves. A first link
-writes them with `--yes`.
+`--allow-exec` is asked here because the pack declares roles: Bonsai's own guard line changes, so that it also judges
+the calls that start agents and counts every other call. The pack itself runs no code. A first link writes the same
+lines with `--yes` alone.
+
+**Moving to a newer release.** Install the Bonsai it needs first, with no agent running; then:
+
+```sh
+bonsai pack outdated --changes
+bonsai pack set --all
+bonsai pack set --all --yes
+```
+
+`outdated` lists each pack's version, its newest release and what changed between; `set --all` moves every pack behind
+in one step (`bonsai pack set workflow@v1.4.0` moves this one alone). A move back takes `--downgrade`.
+
+**After any of these,** commit what was written (`bonsai pack` prints the two lines that do it), open Claude Code in the
+project once (it registers the packs' plugins), then run `bonsai update`, which installs them, and `bonsai check`. A
+session already open loads the new skills after `/reload-plugins` or a fresh start.
+
+**An agent does it on the person's word:** `base:operating-setup` says how, and which of these stay the person's.
+
+## Several tasks at once
+
+From Bonsai 1.3.0 any number of tasks may read `running`, each worked by its own agent and held to its own grants. Ask
+the orchestrator for two pieces of work, and for each it:
+
+1. writes the task (`base:task`), its protected paths in `bonsai.allows` and its branch in `bonsai.branch`, moves it to
+   `running` (in the full lane, once you approved it) and commits it;
+2. makes the branch's own worktree: `git worktree add ../<project>-T-0042 -b t0042-dark-mode main`;
+3. writes one brief to one builder, `bonsai message --kind brief --from orchestrator --to builder@T-0042 --task T-0042
+   --body '...'`, and starts that builder with the brief's id.
+
+- **Each agent is held to the task its brief names,** from its first call to its end: it may change only the protected
+  files that task allows, and its log lines and hours are filed there. Other work is a new brief to a new agent.
+- **The orchestrator's own session changes no protected file while several run,** and it alone changes a task's
+  `bonsai.allows`.
+- **See them:** `bonsai agents` lists each agent with its task; `bonsai messages` lists the briefs still unanswered.
+- **Stop one:** `bonsai stop T-0042 --why "wait for me"` is the person's, in a terminal of their own; its agents are
+  refused every call but their report, the other tasks go on, and `bonsai stop --clear T-0042` lifts it.
+- **Climbs of the ladder go one at a time** on a machine; a second waits its turn.
+
+Side by side is for work that does not build on the other's code: `workflow:plan` says how to split. The rules in full:
+`base:task` and `workflow:orchestrate`.
 
 **Its own limits.** Each role has three limits: `minutes` (since the agent's first call, or since it read its newest
 brief), `actions` (tool calls, refused ones counted) and `red_runs` (failed ladder runs in a row). Each has a
@@ -80,7 +119,7 @@ session and every agent reads it. It says: what you are (a session the person ta
 opens `workflow:orchestrate` when work starts; a quick question is answered as it is, and "do this one yourself" from
 the person is done in that session; a session started as a role is that role; an agent started by a call reads its
 brief first), what to read and in what order, the lane, the ground, the run report, and what to do before you stop.
-It stays at or under 4.6 KB, its docs one comment line pointing here.
+Every session pays for it, so it stays short (under 5.5 KB), its docs one comment line pointing here.
 
 ## The roles
 
@@ -231,7 +270,7 @@ that runs, which this pack carries none of.
 `bonsai/block.md` is the pack's part of the instruction block Bonsai writes into a linked project's `CLAUDE.md`, after
 the label lines: two lines naming the roles and how each starts, the lanes, and the templates. Every session reads
 it, so it stays at most four lines; its own comment stays in the pack. With `base`'s block, the label lines and the
-imports, the whole block is 20 lines (measured on a project linked to both; Bonsai's cap is 40); linked alone, 14.
+imports, the whole block is 23 lines (measured on a project linked to both; Bonsai's cap is 40); linked alone, 14.
 
 ## Document kinds and their folders
 
@@ -245,7 +284,10 @@ patterns (`ADR-`, `OPT-`) keep the two apart.
 Moves follow Bonsai's rule for documents: a person approves (a plan, a one-pager, a spec), accepts (a decision
 record), decides (an options write-up), closes and cuts; agents make the rest. A task's status and lane
 move by `bonsai task move` and `bonsai task lane` (from Bonsai 1.2.0, `base:task`), never by an edit of the line; in the
-session they talk to, a person's chat words make their own move (`--via chat --words`).
+session they talk to, a person's chat words make their own move (`--via chat --words`). No Bonsai command moves this
+pack's own kinds: on the person's word the orchestrator edits the document's `status` line and the date the move stamps
+(`approved`, `date`, `decided`), then commits. Where `bonsai status --json` reads `status_writes: command`, the studio's
+`status_command` does it, and the guard refuses the edit.
 
 ## The walls
 
@@ -255,21 +297,19 @@ them in its own pack or in its project's Claude Code settings; this pack names n
 
 ## Versions and releases
 
-- **From 1.4.0 the pack needs base 1.5.0 and Bonsai 1.3.0.** Its text says how to run several tasks at once, each agent
-  held to its own brief's task, which Bonsai 1.3.0 brings. Take Bonsai first, then base, then this pack. The CI's pin
-  moves to Bonsai 1.3.0 once that is released.
-- **From 1.3.0 the pack needs base 1.4.0, and still Bonsai 1.2.0.** Its builder, verifier and orchestrator hold code to
-  the comment standard, the skill `base:code-comments`, which base 1.4.0 brings. Take Bonsai first, then base, then
-  this pack. The CI's pin stays at Bonsai 1.2.0.
-- **From 1.2.0 the pack needs base 1.3.0 and Bonsai 1.2.0.** Its text has tasks move by `bonsai task move`, and names
-  `bonsai stop`, which Bonsai 1.2.0 brings. Take Bonsai first, then base, then this pack. The CI's pin
-  (`BONSAI_VERSION` in `.github/workflows/pack.yml`) is Bonsai 1.2.0, so the CI checks the pack with that `bonsai`.
-- **From 1.1.0 the pack needs base 1.1.0 and Bonsai 1.1.0.** Bugs became Bonsai's own documents there (one file each,
-  `bonsai bug`, a generated page; `base:bug`), so this pack no longer declares the `bugs` kind. The pack format has no
-  field for needing another pack or a Bonsai version (`needs` holds only `claude_code`), so the need is stated here and
-  in `CHANGELOG.md`, and the CI's pin (`BONSAI_VERSION` in `.github/workflows/pack.yml`) moves to Bonsai 1.1.0 with the release, so the CI checks the pack with that `bonsai`. A project on Bonsai
-  1.0.3 that takes the pack early loses nothing: its register is still a plain file, only no longer listed in `status`.
-  Take Bonsai first, then base, then this pack (`bonsai pack set --all`).
+- **What each release needs.** Take Bonsai first, then base, then this pack (`bonsai pack set --all` moves both packs).
+  The pack format has no field for needing another pack or a Bonsai version (`needs` holds only `claude_code`), so
+  Bonsai does not refuse a mismatch: the need is stated here and in `CHANGELOG.md`.
+
+  | This pack | base | Bonsai | Why |
+  |---|---|---|---|
+  | 1.4.0 | 1.5.0 | 1.3.0 | Several tasks run at once, each agent held to its own brief's task |
+  | 1.3.0 | 1.4.0 | 1.2.0 | Code is held to the comment standard, `base:code-comments` |
+  | 1.2.0 | 1.3.0 | 1.2.0 | Tasks move by `bonsai task move`; a person stops agents with `bonsai stop` |
+  | 1.1.0 | 1.1.0 | 1.1.0 | Bugs are Bonsai's own documents (`bonsai bug`, `base:bug`); this pack declares no `bugs` kind |
+
+- **The CI checks the pack with Bonsai 1.3.0's `bonsai`** (`BONSAI_VERSION` in `.github/workflows/pack.yml`, each archive
+  by its SHA-256).
 - **A project pins the pack by commit.** `bonsai.yaml` names a tag or commit; Bonsai's lock records the 40-character
   commit and refuses a tag that later moves. The commit is the version Claude Code sees: with a `version` in
   `plugin.json`, Claude Code would keep each machine on its cached copy whatever the commit, so `plugin.json` never
@@ -277,8 +317,7 @@ them in its own pack or in its project's Claude Code settings; this pack names n
 - **`bonsai/pack.yaml`'s `version` names tags only.** A release is a tag `v` and that version (`v0.1.0`). To release:
   raise `version`, commit, push, then tag that commit `v<version>` and push the tag. The CI checks everything again,
   checks that the tag equals the version, and makes the GitHub release with its notes.
-- **Adopting a release is a person's step** in each project: change the ref in `bonsai.yaml` and run `bonsai update`,
-  whose preview says what changes.
+- **Adopting a release is a person's step** in each project, by `bonsai pack set` ("How a project takes it", above).
 
 ## It carries no code
 
