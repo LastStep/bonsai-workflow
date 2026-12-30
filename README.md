@@ -85,7 +85,7 @@ the orchestrator for two pieces of work, and for each it:
   files that task allows, and its log lines and hours are filed there. Other work is a new brief to a new agent.
 - **The orchestrator's own session changes no protected file while several run,** and it alone changes a task's
   `bonsai.allows`.
-- **See them:** `bonsai agents` lists each agent with its task; `bonsai messages` lists the briefs still unanswered.
+- **See them:** `bonsai agents` lists each agent with its task; `bonsai messages --open` lists the briefs still unanswered.
 - **Stop one:** `bonsai stop T-0042 --why "wait for me"` is the person's, in a terminal of their own; its agents are
   refused every call but their report, the other tasks go on, and `bonsai stop --clear T-0042` lifts it.
 - **Climbs of the ladder go one at a time** on a machine; a second waits its turn.
