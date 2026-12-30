@@ -24,7 +24,7 @@ files:                                # the files the engine writes into a proje
   # bonsai.yaml, work/protocols unless the project changed it), which the block imports: it loads in every session
   - path: "<protocols>/session-start.md"
     from: session-start.md            # its source, bonsai/files/session-start.md
-    kind: pack                        # Bonsai's file: an edit in the project is a conflict, and update rewrites it
+    kind: pack                        # Bonsai's file: an edit in the project is a check finding, and a conflict once the pack changes it
 hooks: []                             # no hook lines: the pack carries no code that runs
 deny: []                              # no walls of its own: base's walls hold, and a studio adds its own files' walls in its own pack or settings
 # documents: the five document kinds the pack declares, each with its template skill (workflow:<kind>). A project keeps each kind's place in its bonsai.yaml's documents, under the kind's name.
