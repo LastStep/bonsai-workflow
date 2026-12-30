@@ -21,6 +21,10 @@ fall. A task adds rungs beyond the floor in its `bonsai.ladder` label, never few
 bonsai ladder --task <id> --json
 ```
 
+It climbs the checkout you run it in. From any other folder name the task's worktree, `--root <worktree>`, or you prove
+the wrong code: the result's `git.sha` must be your branch's HEAD. Climbs go one at a time on a machine: a second one
+waits; refused `ladder-busy`, run it again when it says.
+
 The ladder writes its result to `.bonsai/local/ladder/<task>.json` in the main checkout (a worktree's climb too): the
 proof a named session's stop gate reads before it lets the session end, and the one a verifier reads. **You never
 write that file by hand.** A run report whose green rungs do not match a real result is a failed session, not a

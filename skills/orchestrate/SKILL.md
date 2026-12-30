@@ -24,7 +24,9 @@ your own plain words, before any plan, brief or edit, and go on once the person 
   you are its only writer. Keep your notes as memory notes (`base:memory`, in the folder `bonsai status --json` names for
   `memory`, with its index), never in a folder of your own, and re-read them before each question and before you
   write the plan. For a big or uncertain plan, a fresh verifier's facts lens checks it; you never argue its verdict, you fix the
-  plan or show the evidence. Then the person approves.
+  plan or show the evidence. Then the person approves. No Bonsai command moves a plan or a one-pager: on their word you
+  edit its `status` line and its `approved` date and commit (under `status_writes: command`, `status_command` does it);
+  the task's own move is `bonsai task move`.
 - **Build.** Write the task (`base:task`): its lane, its `done_when`, its labels. Start a builder on it, in its own
   worktree. Once its report says `done`: a fresh verifier by risk (`workflow:verification-ladder`, "What done means"),
   each with one lens; for light work, read the diff yourself instead, its comments too, as the tests and correctness
@@ -85,7 +87,10 @@ move: approval is judged from git history. Where `bonsai status --json` reads `s
 
 **Several tasks may run at once,** each agent held to its own (`base:task`, "Several tasks at once"):
 - **One brief, one task, one builder, one branch and worktree each.** A call's prompt names only its own agent's brief:
-  an agent handed briefs for two tasks gets no grant.
+  an agent handed briefs for two tasks gets no grant, nor does one whose brief's `--to` and `--task` differ.
+- **Make the worktree before you brief:** commit the task file first, so the branch holds it, then
+  `git worktree add ../<project>-<task id> -b <its bonsai.branch> <the base branch>`. The brief gives its full path: a
+  subagent's shell starts in your folder, not there. Once landed, `git worktree remove` it.
 - **An agent never changes task.** Other work is a new brief to a new agent.
 - **You get no protected file while several run:** you have no brief. Brief a builder, or wait until one runs.
 - **You alone change a task's `bonsai.allows`,** with the edit tools: set it before the builder starts. No agent writes

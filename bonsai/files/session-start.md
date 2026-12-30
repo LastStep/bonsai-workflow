@@ -44,7 +44,8 @@ git status --short          # clean? if not, whose changes are these?
 git branch --show-current   # the task's bonsai.branch?
 ```
 
-Uncommitted work you did not make is not yours to commit. Report it and leave it alone.
+Where your brief names a worktree, run both there (`git -C <worktree> ...`). Uncommitted work you did not make is not
+yours to commit. Report it and leave it alone.
 
 ## 5. Open the run report before any work on the task
 

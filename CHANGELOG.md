@@ -17,6 +17,17 @@ releases. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.
 - **Splitting a plan into stages** (`plan`): how to tell which can run side by side, and what a stacked branch's task
   must allow.
 - **A person's stop** reaches an agent by its brief or by its own task (`orchestrate`).
+- **Each builder's worktree is made and named for it** (`orchestrate`, `builder`, `session-start`): the task is
+  committed first, the brief gives the worktree's full path, and a climb from any other folder names it with `--root`
+  (`verification-ladder`, `lenses`).
+- **Who writes a plan's or a one-pager's approval** (`orchestrate`): no Bonsai command moves the pack's own document
+  kinds, so the orchestrator edits the line on the person's word.
+- **The README** links and moves the pack with `bonsai init`, `bonsai pack add` and `bonsai pack set`, in place of hand
+  edits of `bonsai.yaml`; says how several tasks run at once; and lists in one table what each release needs.
+
+### Release
+- The pack is at version 1.4.0, and its CI checks with Bonsai 1.3.0's `bonsai` (`BONSAI_VERSION`, its archives
+  pinned by SHA-256).
 
 ## [1.3.0] - 2026-12-25
 

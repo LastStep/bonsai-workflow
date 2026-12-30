@@ -16,8 +16,8 @@ page, and the steps that move an old hand-kept register (the one this pack's `bu
 
 In short, and only to point the way:
 - **File a bug:** `bonsai bug add --title "<what goes wrong>" --by <role>@<task>`; **move it:** `bonsai bug fix <id>
-  --commit <sha>`, `wontfix`, `watch` or `reopen`. **`bonsai bug` is the one way a bug's status changes**, in every
-  project; never edit a status line or the generated page by hand.
+  --commit <sha> --by <role>@<task>`, `wontfix`, `watch` or `reopen`. **`bonsai bug` is the one way a bug's status
+  changes**, in every project; never edit a status line or the generated page by hand.
 - **A design question is not a bug:** it goes to the person (`workflow:lanes`).
 - **A project with a register kept by hand** is left as it is until its own agent moves it by `base:bug`'s last section;
   `bonsai check` names it with the warning `bugs-not-moved`.

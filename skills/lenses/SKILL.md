@@ -21,8 +21,9 @@ as passing.
 **Reads:** the task (its `done_when` is the contract); the one-pager (what "correct" means to a player); the approved
 plan, and whether the run report declares a deviation from it; the diff, all of it; the ladder's result
 (`.bonsai/local/ladder/<task>.json`), not the run report's claims about it.
-**Runs:** the ladder itself (`bonsai ladder --task <id> --json`) at the branch's HEAD, and any test a `done_when`
-rests on; each `done_when` checked one by one. A CI result (`mode: ci`) is never a task's proof.
+**Runs:** the ladder itself (`bonsai ladder --task <id> --root <the branch's worktree> --json`) at the branch's
+HEAD, and any test a `done_when` rests on; each `done_when` checked one by one. A CI result (`mode: ci`) is never a
+task's proof.
 **Fail it when:**
 - a `done_when` is not demonstrably true, or is true only by the builder's assertion;
 - a rung is claimed green that the result does not confirm, or the result is for other code;
